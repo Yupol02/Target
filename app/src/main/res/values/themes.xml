@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+        Material DatePicker / TimePicker Fragment dialog'ları Theme.MaterialComponents
+        ve materialCalendarTheme ister; android:Theme.Material ile çökme olur.
+    -->
+    <style name="Theme.Target" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/zen_primary</item>
+        <item name="colorPrimaryVariant">@color/zen_primary_dark</item>
+        <item name="colorSecondary">@color/zen_accent</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/zen_surface</item>
+        <item name="colorOnSurface">@color/zen_text_primary</item>
+        <item name="android:textColorPrimary">@color/zen_text_primary</item>
+        <item name="android:textColorSecondary">@color/zen_text_secondary</item>
+        <item name="android:colorBackground">@color/zen_background</item>
+        <item name="android:statusBarColor">@color/zen_primary_dark</item>
+        <item name="android:navigationBarColor">@color/zen_background</item>
+        <item name="android:windowBackground">@color/zen_background</item>
+        <item name="materialCalendarTheme">@style/ThemeOverlay.Target.MaterialCalendar.Light</item>
+    </style>
+
+    <!-- Görev editörü picker'ları: sistem dark mode'da da açık tema + okunur metin -->
+    <style name="ThemeOverlay.Target.MaterialCalendar.Light" parent="ThemeOverlay.MaterialComponents.MaterialCalendar">
+        <item name="colorPrimary">@color/zen_primary</item>
+        <item name="colorPrimaryVariant">@color/zen_primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/zen_text_primary</item>
+        <item name="android:textColorPrimary">@color/zen_text_primary</item>
+        <item name="android:textColorSecondary">@color/zen_text_secondary</item>
+        <item name="materialCalendarHeaderLayout">@style/Widget.Target.MaterialCalendar.HeaderLayout</item>
+    </style>
+
+    <style name="Widget.Target.MaterialCalendar.HeaderLayout" parent="Widget.MaterialComponents.MaterialCalendar.HeaderLayout">
+        <item name="android:paddingTop">@dimen/picker_calendar_header_padding_top</item>
+        <item name="android:paddingBottom">@dimen/picker_calendar_header_padding_bottom</item>
+    </style>
+
+    <style name="ThemeOverlay.Target.MaterialTimePicker.Light" parent="ThemeOverlay.MaterialComponents.TimePicker">
+        <item name="colorPrimary">@color/zen_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/zen_text_primary</item>
+        <item name="android:textColorPrimary">@color/zen_text_primary</item>
+        <item name="android:textColorSecondary">@color/zen_text_secondary</item>
+    </style>
+
+</resources>

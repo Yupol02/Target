@@ -1,0 +1,79 @@
+Proje Tanımı: Zen Habit Dashboard Pro
+
+Amaç: Kullanıcıların günlük rutinlerini, odaklanma sürelerini, fiziksel aktivitelerini ve ruh hallerini takip edebilecekleri; oyunlaştırma (gamification) öğeleri barındıran, "Zen" felsefesine sahip, üst düzey ve profesyonel bir üretkenlik mobil uygulaması.
+
+Hedef Platform & Teknoloji: - Android Native
+
+Dil: Kotlin
+UI Framework: Jetpack Compose (Modern, deklaratif)
+Mimari: MVVM (Model-View-ViewModel) tavsiye edilir (tek dosyada prototip yapılacaksa state'ler Composable içinde yönetilebilir).
+
+1. Tasarım Sistemi ve Renk Paleti (Kesinlikle Uyulacak)
+Uygulamanın genel hissi: Temiz, minimalist, odaklanmaya yardımcı, glassmorphism (cam efekti) esintileri taşıyan modern bir arayüz.
+Arka Plan (BgColor): #F9F8F6 (Sıcak, kırık beyaz - Göz yormayan ana zemin)
+Ana Koyu Renk (PrimaryDark): #1D3557 (Derin okyanus mavisi - Metinler, ana butonlar ve BottomNav için)
+Vurgu Yeşil (AccentGreen): #7C9A82 (Adaçayı yeşili - Tamamlanmış görevler, başarı durumları, olumlu göstergeler)
+Vurgu Turuncu (AccentOrange): #E76F51 (Enerjik turuncu - Odak modu butonu, süreler, acil/aktif durumlar)
+Vurgu Sarı (AccentYellow): #F4A261 (Sıcak sarı - Rozetler, ikincil vurgular)
+Pasif/Gri (TextGray): #A3A3A3 (Pasif metinler, tamamlanmış ve üstü çizilmiş görevler)
+İkonografi: Material Design Icons (Icons.Outlined ve Icons.Rounded setleri).
+
+2. Veri Yapısı ve Mimarisi
+Uygulama statik bir mock data üzerinden çalışacak şekilde tasarlanmalıdır.
+Görevler (Tasks): id, day (gün), category (kategori), text (açıklama), time (saat aralığı, opsiyonel), completed (boolean), active (boolean - o an odaklanılması gereken görev).
+Kategoriler (Categories): Sabah Rutini, Fiziksel Disiplin, Sabah Odak, Öğle Uygulama, Akşamüstü, Mental Temizlik, Kültürel Kapanış.
+Her kategorinin kendine ait bir ikonu, ana rengi ve arka plan rengi olmalıdır (Örn: Sabah Odak için Mavi tonlar ve Hedef ikonu).
+
+Oyunlaştırma (Gamification):
+xp (Deneyim puanı). Her görev tamamlandığında +25 XP eklenir, iptal edildiğinde düşülür.
+level (Seviye) hesabı: (XP / 500) + 1.
+
+3. Ekranlar ve Beklenen Özellikler
+Uygulama, altında özel tasarımlı bir Bottom Navigation Bar barındıran 4 ana sekmeden ve bir Bottom Sheet'ten (Odak Modu) oluşmalıdır.
+A. Global Header (Tüm Sekmelerde Ortak)
+Sol üstte sekmenin adı (Örn: "Odak Planı"). Yanında "Ateş" emojili "Streak" (seri) sayısı.
+Altında "Seviye X Zihin Ustası" alt başlığı.
+Sağ üstte dairesel bir Level/XP ilerleme çubuğu (Ring Chart). Görev tamamlandığında bu halkanın içinden yukarı doğru "Float" eden bir "+25" animasyonu olmalıdır.
+
+B. Sekme 1: PLAN (Ana Ekran)
+Timeline Row: Üstte günlerin (21 Nis, 22 Nis vb.) yatayda listelendiği, tıklanabilir gün seçici. Seçili gün vurgulanmalı.
+Günlük Özet Kartı: Bugünün görevlerinden kaçının tamamlandığını gösteren şık bir kart. Sağında o güne ait devasa bir % tamamlanma halkası (Circular Progress).
+Kategorize Edilmiş Görev Listesi (LazyColumn): * Görevler "Sabah Rutini", "Fiziksel Disiplin" gibi başlıklar altında gruplanmalı.
+Her kategori başlığının sağında o kategorinin % kaç tamamlandığını gösteren bir "Badge" olmalı.
+
+Görev Kartı (Task Card) Özellikleri:
+Sol tarafta tıklanabilir, custom bir yuvarlak Checkbox.
+Tıklandığında (görev tamamlandığında) üstü çizilmeli ve rengi solmalı.
+Görev tamamlandığında kartın üzerinde "Partikül patlaması" (Confetti tarzı) veya "+25 XP 🔥" yazısının belirdiği şık bir animasyon olmalı.
+Eğer görev active ise, kart hafif gölgeli, ön plana çıkarılmış ve sağında bir Play (Başlat) butonu olmalı. Bu butona basıldığında Odak Modu (Bottom Sheet) açılmalı.
+
+C. Sekme 2: ANALİZ
+Verimlilik Skoru: Üstte genel bir skor.
+Haftalık Grafikler: Pazartesi'den Pazar'a kadar olan verimliliği gösteren, dikey progress bar'lardan oluşan özel çizilmiş bir Bar Chart.
+Kategori Dengesi: Hangi kategoriye ne kadar ağırlık verildiğini gösteren yatay ilerleme çubukları (Linear Progress).
+
+D. Sekme 3: GÜNLÜK (İçsel Yansıma)
+Üstte "Bugün Nasıl Hissediyorsun?" sorusu ve 3 adet mood ikonu (Mutlu, Nötr, Üzgün). Seçilen ikon büyümeli.
+Ortada kullanıcının not alabileceği geniş bir TextField alanı.
+Altta "Önceki Kayıtlar" adında geçmiş günlerin notlarını gösteren statik kartlar.
+
+E. Sekme 4: ÖDÜLLER (Rozetler)
+Üstte degrade (gradient) arka plana sahip, toplam XP'yi gösteren devasa bir kart.
+Altında Grid formatında (2 sütunlu) rozetler listesi. "Erken Kalkan", "Demir İrade" gibi başarımlar. Kilidi açılmamış olanlar grileştirilmiş (grayscale) ve kilit ikonuyla gösterilmelidir.
+
+F. Odak Modu (Bottom Sheet)
+Plan ekranındaki aktif bir görevin "Play" butonuna basıldığında (veya Bottom Bar'ın ortasındaki hedef butonuna basıldığında) ekranın altından kayarak (ModalBottomSheet) açılmalıdır.
+İçerisinde devasa bir dairesel 25 dakikalık geri sayım sayacı (Circular Countdown) olmalıdır.
+Sayacın altında "Durdur/Başlat", "Sıfırla" ve "Tamamla" (Görevi bitirip kapatma) butonları olmalıdır.
+
+G. Custom Bottom Navigation Bar
+Standart Android NavBar'ı yerine, köşeleri çok yuvarlak (RoundedCornerShape), koyu renkli (PrimaryDark) yüzen (Floating) bir bar tasarlanmalıdır.
+İkonlar: Plan, Analiz, Günlük, Ödül.
+Merkez Buton (FAB): Barın tam ortasında, bardan yukarıya taşan (offset ile), enerjik turuncu renkli, tıklandığında Odak Modunu tetikleyen büyük bir aksiyon butonu olmalıdır.
+
+4. Animasyon ve Mikro Etkileşimler (Çok Önemli)
+Uygulamanın profesyonel hissetmesini sağlayacak ana detaylar bunlardır:
+Geçişler: Sekmeler arası geçişlerde içerik yavaşça belirmeli (Fade In) ve hafifçe aşağıdan gelmelidir (Slide Up / Scale).
+Doping (Ödül) Efekti: Bir görev Checkbox'ına tıklandığında sadece renk değişmemeli; hafif bir "Pop" (şişme) efekti olmalı ve ekranda (Compose Animation ile) "+25 XP" yazısı süzülmelidir.
+Progress Barlar: Ekran ilk açıldığında bar grafikleri ve yuvarlak halkalar 0'dan gerçek değerine doğru (Tween Animation) yumuşak bir şekilde dolmalıdır.
+Not (Yapay Zeka İçin Direktif): Lütfen bu tasarımı Jetpack Compose ile tek bir çalıştırılabilir dosya (veya modüler ama eksiksiz) olarak kodla. UI kalitesi Dribbble/Figma seviyesinde olmalı. Renklere ve animasyon beklentilerine harfiyen uy.
